@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cardápio digital
 
-## Getting Started
+Cardápio digital para restaurantes, em que o cliente escolhe se vai comer no local ou levar e navega pelos produtos separados por categoria. Cada restaurante tem a própria página, acessada pelo seu endereço (*slug*).
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<!-- Coloque aqui um print da tela inicial e do cardápio:
+<p align="center">
+  <img src="docs/tela-inicial.png" alt="Tela inicial" width="260">
+  <img src="docs/cardapio.png" alt="Cardápio" width="260">
+</p>
+-->
+
+## Funcionalidades
+
+- Página própria para cada restaurante, com logo e nome
+- Escolha da forma de consumo: **para comer aqui** ou **para levar**
+- Cardápio com produtos organizados por **categoria**, com rolagem horizontal entre elas
+- Preço de cada produto formatado em reais
+
+**Em desenvolvimento:** carrinho e pedidos. O banco de dados já tem as tabelas de pedidos, itens e status (pendente, em preparo, finalizado).
+
+## Modelo de dados
+
+```
+Restaurant ──< MenuCategory ──< Product
+     │                              │
+     └──────< Order ──< OrderProduct ┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Feito com **Prisma** sobre **PostgreSQL**, com exclusão em cascata e *slug* único por restaurante.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Como rodar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Pré-requisitos
 
-## Learn More
+- Node.js 18 ou mais recente
+- Um banco PostgreSQL
 
-To learn more about Next.js, take a look at the following resources:
+### Passo a passo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+git clone https://github.com/edithcarollaine/cardapio-digital-nextjs.git
+cd cardapio-digital-nextjs
+npm install
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Crie um arquivo `.env` na raiz com o endereço do banco:
 
-## Deploy on Vercel
+```
+DATABASE_URL="postgresql://usuario:senha@localhost:5432/cardapio"
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Crie as tabelas, popule com dados de exemplo e suba o projeto:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx prisma migrate dev
+npx prisma db seed
+npm run dev
+```
+
+Acesse `http://localhost:3000/fsw-donalds`, o restaurante de exemplo criado pelo seed.
+
+## Tecnologias
+
+Next.js 15 · React · TypeScript · Prisma · PostgreSQL · Tailwind CSS · shadcn/ui
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
