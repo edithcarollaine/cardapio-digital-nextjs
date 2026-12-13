@@ -9,13 +9,6 @@ Cardápio digital para restaurantes, em que o cliente escolhe se vai comer no lo
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
-<!-- Coloque aqui um print da tela inicial e do cardápio:
-<p align="center">
-  <img src="docs/tela-inicial.png" alt="Tela inicial" width="260">
-  <img src="docs/cardapio.png" alt="Cardápio" width="260">
-</p>
--->
-
 ## Funcionalidades
 
 - Página própria para cada restaurante, com logo e nome
